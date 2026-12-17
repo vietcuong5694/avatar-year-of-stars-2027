@@ -430,8 +430,10 @@
   // ---------- Usage counter (shared, via Abacus counter API) ----------
   const CNT = 'https://abacus.jasoncameron.dev';
   const NS = 'sunbavaria-yos2027';
+  // Baseline: usage before the counter went live (17/12/2026), added to live counts
+  const BASE = { statCreators: 100, statDownloads: 100 };
   const fmt = n => Number(n).toLocaleString('vi-VN');
-  const setStat = (id, v) => { if (v != null) $(id).textContent = fmt(v); };
+  const setStat = (id, v) => { if (v != null && v !== '–') $(id).textContent = fmt(v + (BASE[id] || 0)); };
   const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   async function counter(action, key) {
@@ -445,7 +447,7 @@
   }
   async function loadStats() {
     const [c, d] = await Promise.all([counter('get', 'creators'), counter('get', 'downloads')]);
-    setStat('statCreators', c ?? '–'); setStat('statDownloads', d ?? '–');
+    setStat('statCreators', c); setStat('statDownloads', d);
     if (c == null && d == null) $('stats').style.display = 'none';
   }
   function countDownload() {
