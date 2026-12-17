@@ -431,7 +431,7 @@
   const CNT = 'https://abacus.jasoncameron.dev';
   const NS = 'sunbavaria-yos2027';
   // Baseline: usage before the counter went live (17/12/2026), added to live counts
-  const BASE = { statCreators: 100, statDownloads: 100 };
+  const BASE = { statCreators: 200, statDownloads: 200 };
   const fmt = n => Number(n).toLocaleString('vi-VN');
   const setStat = (id, v) => { if (v != null && v !== '–') $(id).textContent = fmt(v + (BASE[id] || 0)); };
   const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
